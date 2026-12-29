@@ -128,6 +128,13 @@ pub fn run(cli: Cli) -> Result<()> {
                     stats.edges,
                     stats.elapsed_ms
                 );
+                if stats.files_indexed == 0 && stats.files_skipped == 0 {
+                    eprintln!(
+                        "No supported files discovered under {}. Check extensions, permissions, \
+                         .gitignore, .ignore and global Git excludes. Use the same -p path for status and summary.",
+                        cli.path.display()
+                    );
+                }
             }
         }
         Command::Serve { mcp } => {

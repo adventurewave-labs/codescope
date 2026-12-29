@@ -48,10 +48,14 @@ impl Language {
         let ext = path.extension()?.to_str()?;
         Some(match ext {
             "rs" => Language::Rust,
-            "ts" | "tsx" => Language::TypeScript,
+            // Match these suffixes without folding the actual path. Avoid
+            // blanket lowercasing: .C and .c have different meanings.
+            e if e.eq_ignore_ascii_case("ts") || e.eq_ignore_ascii_case("tsx") => {
+                Language::TypeScript
+            }
             "js" | "jsx" | "mjs" | "cjs" => Language::JavaScript,
-            "py" | "pyi" => Language::Python,
-            "go" => Language::Go,
+            e if e.eq_ignore_ascii_case("py") || e.eq_ignore_ascii_case("pyi") => Language::Python,
+            e if e.eq_ignore_ascii_case("go") => Language::Go,
             "java" => Language::Java,
             "c" => Language::C,
             // `.h` is parsed as C++: the C++ grammar accepts (nearly all) C

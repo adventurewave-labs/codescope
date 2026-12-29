@@ -103,6 +103,12 @@ codescope watch                       # re-index incrementally on every save
 codescope status                      # fresh / stale (stat-only check)
 ```
 
+If indexing finds no files, check the root and ignore rules, including
+parent and global Git excludes. Use the same root for each command, e.g.
+`codescope -p ./api/app index` and `codescope -p ./api/app summary`.
+TypeScript (`.ts`, `.tsx`), Go (`.go`) and Python (`.py`, `.pyi`) extensions
+are matched case-insensitively. File names retain their original case.
+
 ### Structural search
 
 Space-separated terms; `key:value` are filters, bare words match name/signature:
