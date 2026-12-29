@@ -453,6 +453,12 @@ fn sole_implementor(
 /// (`#include "list.h"`, `require "./b.ts"`). Anything else with a dot is a
 /// dotted module path (`app.store.Repo`), not a filename.
 fn is_code_extension(ext: &str) -> bool {
+    if ["ts", "tsx", "py", "pyi", "go"]
+        .iter()
+        .any(|suffix| ext.eq_ignore_ascii_case(suffix))
+    {
+        return true;
+    }
     matches!(
         ext,
         "h" | "hh"
@@ -465,13 +471,8 @@ fn is_code_extension(ext: &str) -> bool {
             | "cxx"
             | "cs"
             | "rs"
-            | "py"
-            | "pyi"
             | "rb"
-            | "go"
             | "java"
-            | "ts"
-            | "tsx"
             | "mts"
             | "cts"
             | "js"
